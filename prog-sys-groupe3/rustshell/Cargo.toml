@@ -1,0 +1,18 @@
+[package]
+name = "rustshell"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+libc = "0.2"
+signal-hook = "0.3"
+signal-hook-registry = "1.4"
+nix = { version = "0.27", features = ["process", "signal"] }
+termios = "0.3"
+
+[[bin]]
+name = "rustshell"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
